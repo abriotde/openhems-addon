@@ -39,7 +39,10 @@ RUN apt-get update \
   libglpk-dev \
   glpk-utils \
   libopenblas-dev \
+  libsqlite3-0 sqlite3 \
   python3.13-venv python3-pip
+# SQLite (history DB) : mark as manually installed so the purge below never removes it
+RUN apt-mark manual libsqlite3-0 sqlite3
 # specify hdf5
 RUN ln -s /usr/include/hdf5/serial /usr/include/hdf5/include && export HDF5_DIR=/usr/include/hdf5
 
@@ -64,7 +67,7 @@ RUN apt-get purge -y --auto-remove \
 RUN mkdir -p /app/data/
 
 # make sure share directory exists
-RUN mkdir -p /share/openhems/ /var/log/openhems/
+RUN mkdir -p /share/openhems/ /var/log/openhems/ /etc/openhems/
 
 # pre generated optimization results 
 COPY README.md /app/

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+### Improvement
+- Update to OpenHEMS 0.3.6.
+- SQLite database path set to the add-on private data folder (`/data/openhems.sqlite3`).
+- Docker : keep SQLite libraries.
+### Fix
+- IHM bugs : On smartphone, on uncheck device component...
+
 ## 0.3.4 - 2026-06-23
 ### Fix
 - core FIX

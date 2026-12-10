@@ -2,6 +2,9 @@ server:
   loglevel: info
   loopDelay: 30
   network: homeassistant
+  db:
+    path: /data/openhems.sqlite3 # Home Assistant add-on persistent folder
+    maxSizeMB: 100 # Bigger : the oldest history is deleted
   strategies:
     - {class: offpeak, id: offpeak}
     - {class: switchoff, id: redDay, offrange: [ "6h-22h"], condition: "self.getVal('sensor.rte_tempo_couleur_actuelle')=='Rouge'"}

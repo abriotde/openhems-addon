@@ -39,12 +39,22 @@ RUN apt-get update \
   libglpk-dev \
   glpk-utils \
   libopenblas-dev \
+  libsqlite3-0 sqlite3 \
   python3.13-venv python3-pip
+# SQLite (history DB) : mark as manually installed so the purge below never removes it
+RUN apt-mark manual libsqlite3-0 sqlite3
 # specify hdf5
 RUN ln -s /usr/include/hdf5/serial /usr/include/hdf5/include && export HDF5_DIR=/usr/include/hdf5
 
 # RUN apt-get remove -y python3-typing-extensions
 RUN pip install --break-system-packages --ignore-installed -r /app/requirements.txt
+
+# Home Assistant mounts the add-on persistent folder on /data : record the history DB there.
+# (Still overridable by "server.db.path" in openhems.yaml)
+RUN CONF="$(python3 -c 'import importlib.util as u; print(u.find_spec("openhems").submodule_search_locations[0])')/data/openhems_default.yaml" \
+  && sed -i -E 's|^(    path: )"(openhems\.sqlite3)?"|\1"/data/openhems.sqlite3"|' "$CONF" \
+  && grep -q '/data/openhems.sqlite3' "$CONF" \
+  && mkdir -p /data
 
 # remove build only packages
 RUN apt-get purge -y --auto-remove \
@@ -64,7 +74,7 @@ RUN apt-get purge -y --auto-remove \
 RUN mkdir -p /app/data/
 
 # make sure share directory exists
-RUN mkdir -p /share/openhems/ /var/log/openhems/
+RUN mkdir -p /share/openhems/ /var/log/openhems/ /etc/openhems/
 
 # pre generated optimization results 
 COPY README.md /app/
