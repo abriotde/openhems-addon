@@ -1,0 +1,49 @@
+name: Add-on problem
+description: The add-on doesn't install, start or update correctly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Remove all secrets** (tokens, passwords, API keys) from what you paste below."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: addon-version
+    attributes:
+      label: Add-on version
+      placeholder: "0.4.3"
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      description: "Settings > About"
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Architecture
+      options:
+        - amd64
+        - aarch64
+        - Other or I don't know
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: "Raspberry Pi 5, Home Assistant Green, mini PC..."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "From the Log tab of the add-on, or /share/openhems/openhems.log"
+      render: shell

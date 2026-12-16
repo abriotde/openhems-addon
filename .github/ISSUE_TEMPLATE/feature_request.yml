@@ -1,0 +1,23 @@
+name: Add-on improvement
+description: Suggest an improvement of the Home Assistant add-on.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe your situation and what is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you suggest?
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - "I can test it"
+        - "I can write the code"
+        - "I can only suggest it"

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/abriotde/openhems-sample/discussions
+    about: Ask a question, share your setup or suggest an idea.
+  - name: Problem with scheduling, strategies, tariffs or the web interface
+    url: https://github.com/abriotde/openhems-sample/issues/new/choose
+    about: These are part of OpenHEMS itself, in the openhems-sample repository.
+  - name: Security problem
+    url: https://github.com/abriotde/openhems-addon/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

@@ -1,71 +1,35 @@
-<!-- markdown file presented on the documentation tab -->
+# OpenHEMS add-on
 
-# openhems addon
+## Configuration
 
-<div>
- <a style="text-decoration:none" href="https://openhems.readthedocs.io/en/latest/">
-      <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Documentation_button.svg" alt="openhems Documentation">
-  </a>
-   <a style="text-decoration:none" href="https://community.home-assistant.io/t/openhems-an-energy-management-for-home-assistant/338126">
-      <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Community_button.svg" alt="Community">
-  </a>
-  <a style="text-decoration:none" href="https://github.com/abriotde/openhems-addon/issues">
-      <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Issues_button.svg" alt="Issues">
-  </a>
-  <a style="text-decoration:none" href="https://github.com/abriotde/openhems-addon">
-     <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/openhems_Add_on_button.svg" alt="openhems addon">
-  </a>
-  <a style="text-decoration:none" href="https://github.com/abriotde/openhems-sample">
-     <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/openhems_button.svg" alt="openhems">
-  </a>
-</div>
+Open the web interface (**Open Web UI**) and choose **Parameters** in the menu. You will declare:
 
----
+1. your grid connection: the power sensor, your subscribed power and your contract;
+2. your devices: for each one, the switch entity, its power and the strategy to use.
 
-### A Home Assistant addon for the OpenHEMS (Energy Management System for Home Assistant) module
+You don't need to create an access token: the add-on uses the one provided by Home Assistant.
 
-</br>
+All options are described in the [OpenHEMS configuration documentation](https://openhems.readthedocs.io/en/latest/configure.html).
 
-<div style="display: flex;">
-This addon uses the openhems core module from the following GitHub repository:
-&nbsp; &nbsp;
-<a style="text-decoration:none" href="https://github.com/abriotde/openhems-sample">
-    <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/openhems_button.svg" alt="openhems">
-</a>
-</div>
+## Add OpenHEMS to your dashboard
 
-</br>
+Add a **Webpage** card to your dashboard, with the address of the web interface followed by `/?n=1`. For example: `http://192.168.1.202:8000/?n=1` (use the IP address of your Home Assistant).
 
-<div style="display: flex;">
-The complete documentation for this module can be found here:
-&nbsp; &nbsp;
-<a style="text-decoration:none" href="https://openhems.readthedocs.io/en/latest/">
-    <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Documentation_button.svg" alt="Documentation">
-</a>
-</div>
+## Files
 
-</br>
+| File | Location |
+|---|---|
+| Log | `/share/openhems/openhems.log` |
+| History (SQLite) | `/share/openhems/openhems.sqlite3` |
 
-<div style="display: flex;">
-For any questions on openhems or openhems-addon:
-&nbsp; &nbsp;
-<a style="text-decoration:none" href="https://community.home-assistant.io/t/openhems-an-energy-management-for-home-assistant/338126">
-    <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Community_button.svg" alt="Community">
-</a>
-</div>
+## Troubleshooting
 
-</br>
+* **The web interface doesn't open.** Check that the add-on is started, look at its **Log** tab, and check that no other service uses port 8000.
+* **A device doesn't start.** Check in Home Assistant that its switch and sensors are available (not `unavailable` or `unknown`), that the device is scheduled, and that there is enough power margin. Then read `/share/openhems/openhems.log`.
+* **You need more details.** Set `server.loglevel` to `debug` in the configuration and restart the add-on.
 
-<div style="display: flex;">
-For any Issues/Feature Requests for the openhems core module, create a new issue here:
-&nbsp; &nbsp;
-<a style="text-decoration:none" href="https://github.com/abriotde/openhems-addon/issues">
-    <img src="https://raw.githubusercontent.com/abriotde/openhems/master/docs/images/Issues_button.svg" alt="Issues">
-</a>
-</div>
+## Help
 
-## Developing openhems/openhems-addon
-
-#### **openhems**
-For those who want to develop the openhems package itself. Have a look at the [Develop page](https://openhems.readthedocs.io/en/latest/develop.html). _(openhems docs)_ 
-
+* [Questions and ideas](https://github.com/abriotde/openhems-sample/discussions)
+* [Problem with the add-on](https://github.com/abriotde/openhems-addon/issues)
+* [Problem with OpenHEMS itself](https://github.com/abriotde/openhems-sample/issues)
