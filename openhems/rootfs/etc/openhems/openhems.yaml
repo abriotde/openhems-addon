@@ -3,7 +3,7 @@ server:
   loopDelay: 30
   network: homeassistant
   db:
-    path: /data/openhems.sqlite3 # Home Assistant add-on persistent folder
+    path: /share/openhems/openhems.sqlite3 # Shared folder, accessible from Home Assistant
     maxSizeMB: 100 # Bigger : the oldest history is deleted
   strategies:
     - {class: offpeak, id: offpeak}

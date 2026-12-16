@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 - 2026-12-16
+### Improvement
+- Update to OpenHEMS 0.4.3, launched with the `openhems` command.
+- SQLite database moved to `/share/openhems/openhems.sqlite3` to be accessible (existing database is migrated on first start).
+- Log file available in `/share/openhems/openhems.log`.
+
 ## 0.3.4 - 2026-06-23
 ### Fix
 - core FIX
